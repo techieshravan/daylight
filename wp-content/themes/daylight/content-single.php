@@ -1,9 +1,6 @@
 <article class="article" id="post-<?php the_ID(); ?>">
   <div class="container">
-    <header class="single-header">
-      <?php if (get_post_thumbnail_id()) : ?>
-        <img src="<?php the_post_thumbnail_url('thumbnail'); ?>" alt="<?php the_title(); ?>" height="75" width="75">
-      <?php endif; ?>
+    <header class="single-header">      
       <h1><?php the_title(); ?></h1>
       <div class="date">
         <time datetime="<?php the_time('Y-m-d'); ?>">

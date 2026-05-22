@@ -1,0 +1,198 @@
+:root {
+	/* Breakpoints */
+	--bp-x-small: 700px;
+	--bp-small: 850px;
+	--bp-medium: 1200px;
+	--bp-large: 1300px;
+	--bp-mobile: var(--bp-x-small);
+	--bp-tablet: var(--bp-small);
+	--bp-desktop: var(--bp-medium);
+
+	/* Layout — Arpit's responsive container progression (Bulma breakpoints) */
+	--container-width: 100%;     /* mobile: fluid */
+	--container-padding: 16px;   /* mobile gutter */
+	--content-width: 720px;      /* narrow inner column for prose */
+	--sidebar-width: 300px;
+	--nav-height: 70px;
+
+	/* Surface colors — Arpit's --bg-primary / --bg-secondary */
+	--color-bg: #fef7ec;        /* page background (warm cream) */
+	--color-bg-alt: #ffffff;    /* cards, footer */
+	--color-light: #f5f5f5;     /* inline-code bg, hr fallback, input bg */
+	--color-stripe: #fffdf0;    /* maxim/callout bg */
+	--color-sidebar: #ffffff;
+	--color-nav: #fef7ec;       /* matches page — Arpit's seamless cream nav */
+
+	/* Text — Arpit's --text-primary / --text-secondary */
+	--color-fg: #333333;
+	--color-heading: #363636;
+	--color-text-strong: #000000;  /* nav hover, emphasised links */
+	--color-caption: #7a7a7a;
+
+	/* Brand / accent */
+	--color-primary: #2222ff;   /* link blue */
+	--color-secondary: #fa0000; /* brand red */
+	--color-green: #48c78e;
+	--color-yellow: #cc9900;    /* gold (callout rail / --maxim-border) */
+	--color-accent: #dbdbdb;    /* Bulma's neutral grey — placeholders, muted controls */
+	--color-highlight: #fffdf0; /* <mark> bg */
+	--color-error: #f14668;
+
+	/* Links — same color on hover, just underlines */
+	--color-link: var(--color-primary);
+	--color-link-hover: var(--color-primary);
+
+	/* Typography — Arpit's pairing: Assistant (sans) + Lora (italic accents) */
+	--font-sans: 'Assistant', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--font-heading: 'Assistant', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+	--font-code: Menlo, 'Roboto Mono', 'Courier New', monospace;
+	--font-size-base: 1rem;
+	--font-size-body: 1.1rem;
+	--font-style-base: normal;
+	--font-variant-base: normal;
+	--font-weight-base: normal;
+	--line-height-base: 1.6;
+
+	/* Headings */
+	--heading-font-weight: 600;
+	--heading-line-height: 1.3;
+	--font-size-h1-mobile: 1.75rem;
+	--font-size-h2-mobile: 1.5rem;
+	--font-size-h3-mobile: 1.25rem;
+	--font-size-h4-mobile: 1.1rem;
+	--font-size-h5-mobile: 1rem;
+	--font-size-h1: 2.2rem;
+	--font-size-h2: 1.9rem;
+	--font-size-h3: 1.6rem;
+	--font-size-h4: 1.4rem;
+	--font-size-h5: 1.3rem;
+
+	/* Spacing */
+	--space-lg: 60px;
+	--space-md: 1.8rem;
+	--content-padding: 60px 0;
+	--content-padding-mobile: 30px 0;
+
+	/* Borders — Arpit uses two: --border-color (strong) and --border-light (subtle) */
+	--border-width: 1px;
+	--border-style: solid;
+	--color-border: #cecece;         /* subtle dividers, hr, code border */
+	--color-border-strong: #aeaeae;  /* box / card borders */
+	--radius: 4px;
+	--border: 1px solid var(--color-border);
+	--bq-border: 16px solid var(--color-bg-alt);
+
+	/* Shadows & interactive surfaces */
+	--color-shadow: #dddddd;          /* box shadow tint */
+	--color-clickable-active: #efefef; /* active list-item bg */
+
+	/* Buttons */
+	--button-bg: var(--color-primary);
+	--button-bg-hover: color-mix(in srgb, var(--color-primary) 90%, black);
+	--button-fg: #ffffff;
+	--button-font-weight: 600;
+	--button-font-size: 1.05rem;
+	--button-border-width: 1px;
+	--button-border-style: solid;
+	--button-border-color: var(--color-primary);
+	--button-text-transform: none;
+
+	/* Accent buttons */
+	--accent-button-bg: var(--color-secondary);
+	--accent-button-fg: #ffffff;
+	--accent-button-fg-hover: #ffffff;
+
+	/* Muted buttons */
+	--muted-border: 1px solid var(--color-accent);
+	--muted-border-hover: 1px solid color-mix(in srgb, var(--color-accent) 70%, black);
+	--muted-bg: transparent;
+	--muted-bg-hover: transparent;
+	--muted-color: color-mix(in srgb, var(--color-accent) 50%, black);
+	--muted-color-hover: color-mix(in srgb, var(--color-accent) 50%, black);
+
+	/* Round buttons */
+	--round-button: 40px;
+
+	/* Forms */
+	--input-bg: var(--color-light);
+	--color-placeholder: color-mix(in srgb, var(--color-accent) 80%, black);
+	--form-border: 0px solid var(--color-light);
+	--form-border-hover: 0px solid color-mix(in srgb, var(--color-light) 95%, black);
+	--form-border-focus: 0px solid var(--color-link);
+
+	/* Code */
+	--code-color: #da1039;         /* inline-code red */
+	--code-size: 14px;
+	--code-bg: #f5f5f5;            /* inline-code bg */
+	--pre-bg: #f5f5f5;             /* code block bg (same as inline in light) */
+
+	/* Syntax highlighting */
+	--syntax-fg: #b3b9c5;
+	--syntax-string: #92D192;
+	--syntax-variable: #f2777a;
+	--syntax-property: #abb2bf;
+	--syntax-number: #FCA369;
+	--syntax-operator: #AC8D58;
+	--syntax-punctuation: #d5d8df;
+	--syntax-comment: #777c85;
+	--syntax-function: #62CFCF;
+	--syntax-keyword: #ffeead;
+	--syntax-attribute: #FFD479;
+	--syntax-class: #E1A6F2;
+	--syntax-tag: #6AB0F3;
+	--syntax-selector: #F7931E;
+	--syntax-deleted: #F6BF26;
+}
+
+/* Container width progression — matches Arpit's Bulma breakpoints */
+@media (min-width: 769px) {
+	:root { --container-padding: 24px; }
+}
+@media (min-width: 1024px) {
+	:root { --container-width: 960px; --container-padding: 0; }
+}
+@media (min-width: 1216px) {
+	:root { --container-width: 1152px; }
+}
+@media (min-width: 1408px) {
+	:root { --container-width: 1344px; }
+}
+
+[data-theme="dark"] {
+	/* Surface colors */
+	--color-bg: #1a1a1a;
+	--color-bg-alt: #2d2d2d;
+	--color-light: #2d2d2d;
+	--color-stripe: #2a2a1a;
+	--color-sidebar: #2d2d2d;
+	--color-nav: #1a1a1a;
+
+	/* Text */
+	--color-fg: #e0e0e0;
+	--color-heading: #e0e0e0;       /* Arpit unifies fg/heading in dark */
+	--color-text-strong: #ffffff;
+	--color-caption: #9a9a9a;
+
+	/* Accent — secondary/green/yellow stay constant across themes */
+	--color-primary: #6ba3ff;       /* softer link blue for dark */
+	--color-accent: #555555;
+	--color-highlight: #2a2a1a;
+	--color-error: #ff6b6b;
+
+	/* Borders */
+	--color-border: #555555;         /* Arpit's --border-light */
+	--color-border-strong: #444444;  /* Arpit's --border-color */
+
+	/* Shadows & interactive */
+	--color-shadow: #000000;
+	--color-clickable-active: #3a3a3a;
+
+	/* Code */
+	--code-color: #e0e0e0;
+	--code-bg: #2d2d2d;
+	--pre-bg: #1e1e1e;               /* darker than cards, recessed feel */
+
+	/* Forms */
+	--input-bg: #2d2d2d;
+}

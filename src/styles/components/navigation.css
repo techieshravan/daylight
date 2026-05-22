@@ -1,0 +1,216 @@
+@layer components {
+	.nav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		background: var(--color-nav);
+		z-index: 3;
+		border-bottom: 2px solid var(--color-border);
+		font-size: 0.85rem;
+
+		& .buy {
+			display: flex;
+			align-items: center;
+			color: var(--color-text-strong);
+		}
+
+		& a {
+			color: var(--color-caption);
+			padding: 0.5rem 0.6rem;
+			border-radius: 4px;
+			display: block;
+			margin: 0 0.1rem;
+
+			&.nav-icon {
+				cursor: pointer !important;
+				padding: 0.5rem;
+
+				&:hover {
+					background: transparent;
+				}
+			}
+
+			&.donate-link {
+				display: flex;
+				align-items: center;
+				font-weight: 600;
+			}
+		}
+
+		& .nav-container {
+			max-width: var(--container-width);
+			margin: auto;
+			padding: 0 15px;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+
+			& .brand {
+				font-weight: 600;
+
+				& a {
+					display: flex;
+					align-items: center;
+					color: var(--color-fg);
+					padding: 0;
+					font-size: 0.95rem;
+
+					&:hover {
+						color: var(--color-text-strong);
+						background: transparent !important;
+					}
+				}
+
+				& span {
+					margin-left: 0.5rem;
+				}
+
+				& .brand-icon {
+					display: block;
+					max-width: 20px;
+					height: 20px;
+				}
+			}
+
+			& .extra {
+				font-size: 1rem;
+				display: flex;
+				align-items: center;
+			}
+
+			& .theme-toggle {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 36px;
+				height: 36px;
+				padding: 0;
+				margin-left: 0.25rem;
+				background: transparent;
+				border: 0;
+				border-radius: 50%;
+				color: var(--color-fg);
+				cursor: pointer;
+
+				&:hover {
+					background: var(--color-light);
+				}
+			}
+
+			& .theme-icon {
+				width: 18px;
+				height: 18px;
+			}
+
+			& .theme-icon-moon { display: none; }
+			& .theme-icon-sun { display: block; }
+
+			& .links {
+				display: flex;
+				width: 100%;
+				order: 2;
+				justify-content: center;
+
+				& a {
+					font-size: 1rem;
+					margin-right: 0.8rem;
+
+					&:hover {
+						color: var(--color-text-strong);
+					}
+				}
+			}
+		}
+	}
+
+	[data-theme="dark"] .nav .theme-icon-sun { display: none; }
+	[data-theme="dark"] .nav .theme-icon-moon { display: block; }
+
+	@media (min-width: 700px) {
+		.nav {
+			& a {
+				&.nav-icon {
+					padding: 0.8rem 0.6rem;
+				}
+			}
+
+			& .nav-container {
+				& .links {
+					justify-content: flex-start;
+					margin: 0.5rem 0;
+
+					& a {
+						font-size: 1.1rem;
+
+						&:hover {
+							background: var(--color-light);
+						}
+					}
+				}
+
+				& .brand a {
+					margin-top: 0.5rem;
+					font-size: 1.1rem;
+				}
+
+				& .extra a {
+					font-size: 1.1rem;
+
+					&:hover {
+						background: var(--color-light);
+					}
+				}
+			}
+		}
+	}
+
+	@media (min-width: 850px) {
+		.nav {
+			font-size: 1.1rem;
+			height: var(--nav-height);
+
+			& .nav-container .brand {
+				margin-right: 0.5rem;
+
+				& a {
+					margin-top: 0;
+					font-size: 1.1rem;
+				}
+			}
+
+			& a {
+				padding: 0.8rem 1.1rem;
+
+				&.nav-icon {
+					padding: 0.8rem;
+				}
+
+				& .donate-icon {
+					color: var(--color-yellow);
+					margin-left: 0.5rem;
+				}
+			}
+
+			& .nav-container {
+				height: var(--nav-height);
+
+				& .links {
+					width: auto;
+					order: 0;
+					margin: 0;
+
+					& a {
+						font-size: 1.1rem;
+						margin-right: 0.1rem;
+					}
+				}
+
+				& .extra {
+					font-size: 1.1rem;
+				}
+			}
+		}
+	}
+}

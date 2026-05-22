@@ -1,6 +1,8 @@
 <?php
 
-/** 
+require_once get_template_directory() . '/inc/vite.php';
+
+/**
  * Add support for titles
  */
 
@@ -70,18 +72,22 @@ function starter_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'starter_scripts' );
 
-/** 
- *  Add stylesheets
+/**
+ * Vite-built theme assets (src/main.js -> wp-content/themes/daylight/build/)
  */
-function daylight_scripts() {
-	wp_dequeue_style( 'starter-style' );
-	wp_enqueue_style( 'style', get_template_directory_uri() . '/css/main.css?03-03-2019' ); 
-	wp_enqueue_script( 'prism', get_template_directory_uri() . '/js/prism.js', array(), '1.1.0', true );
-	wp_enqueue_script( 'script', get_template_directory_uri() . '/js/script.js', array(), '1.0.0', true );
+function daylight_enqueue_vite() {
+	\Kucrut\Vite\enqueue_asset(
+		get_template_directory() . '/build',
+		'src/main.js',
+		array(
+			'handle'    => 'daylight',
+			'in-footer' => true,
+		)
+	);
 }
-add_action( 'wp_enqueue_scripts', 'daylight_scripts' );
- 
-/** 
+add_action( 'wp_enqueue_scripts', 'daylight_enqueue_vite' );
+
+/**
  * Google Fonts
  */
 function load_fonts() {

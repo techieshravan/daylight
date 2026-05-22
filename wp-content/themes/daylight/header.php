@@ -10,6 +10,12 @@
     <meta name="description"
           content="Shravan Kumar Kasagoni is a developer, architect, and writer who breaks down complex concepts for all skill levels.">
   <?php } ?>
+  <script>
+    (function () {
+      var theme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <?php wp_head(); ?>
 </head>
 
@@ -22,7 +28,6 @@
     <div class="nav-container">
       <div class="brand">
         <a href="<?php echo site_url(); ?>">
-<!--           <img src="<?php echo site_url(); ?>/wp-content/uploads/cropped-site-icon-150x150-1-32x32.png" class="brand-icon"> -->
           <span>Shravan Kumar Kasagoni</span>
         </a>
       </div>
@@ -30,11 +35,26 @@
         <a href="/">About me</a>
         <a href="/blog-posts">Blog</a>
         <a href="/#publications">Publications</a>
-<!--        <a href="--><?php //echo site_url(); ?><!--/newsletter">Newsletter</a>-->
       </div>
       <div class="extra">
         <a href="https://twitter.com/techieshravan" class="nav-icon" target="_blank"><i class="fab fa-twitter"></i></a>
         <a href="https://github.com/techieshravan" class="nav-icon" target="_blank"><i class="fab fa-github"></i></a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </nav>
